@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IGNIS - AI Assistant Interface</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="matrix-grid"></div>
+        <div class="scanning-lines">
+            <div class="scan-line scan-1"></div>
+            <div class="scan-line scan-2"></div>
+            <div class="scan-line scan-3"></div>
+        </div>
+        <div class="data-streams">
+            <div class="stream stream-1"></div>
+            <div class="stream stream-2"></div>
+            <div class="stream stream-3"></div>
+        </div>
+    </div>
+
+    <!-- Toggle Sidebar Button -->
+    <button id="sidebar-toggle" class="sidebar-toggle">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+    </button>
+
+    <!-- Sliding Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <div class="mini-reactor">
+                    <div class="mini-core"></div>
+                    <div class="mini-ring"></div>
+                </div>
+                <span>MAGNUS CONTROL</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>SYSTEM STATUS</h3>
+            <div class="status-grid">
+                <div class="status-item">
+                    <span class="status-label">CPU USAGE</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill cpu-usage"></div>
+                    </div>
+                    <span class="status-value">67%</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">MEMORY</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill memory-usage"></div>
+                    </div>
+                    <span class="status-value">43%</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">NEURAL NET</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill neural-usage"></div>
+                    </div>
+                    <span class="status-value">89%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>VOICE SETTINGS</h3>
+            <div class="settings-grid">
+                <div class="setting-item">
+                    <label>Voice Speed</label>
+                    <input type="range" class="cyber-slider" min="0.5" max="2" step="0.1" value="1" id="voice-speed">
+                </div>
+                <div class="setting-item">
+                    <label>Voice Pitch</label>
+                    <input type="range" class="cyber-slider" min="0" max="2" step="0.1" value="0.8" id="voice-pitch">
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>QUICK ACTIONS</h3>
+            <div class="action-buttons">
+                <button class="action-btn" data-action="clear">CLEAR CHAT</button>
+                <button class="action-btn" data-action="export">EXPORT LOG</button>
+                <button class="action-btn" data-action="settings">SETTINGS</button>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>CONNECTION</h3>
+            <div class="connection-status">
+                <div class="connection-indicator">
+                    <div class="signal-bars">
+                        <div class="bar bar-1"></div>
+                        <div class="bar bar-2"></div>
+                        <div class="bar bar-3"></div>
+                        <div class="bar bar-4"></div>
+                    </div>
+                    <span>SECURE CONNECTION</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container" id="main-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="arc-reactor">
+                    <div class="core"></div>
+                    <div class="ring ring-1"></div>
+                    <div class="ring ring-2"></div>
+                    <div class="ring ring-3"></div>
+                    <div class="energy-particles">
+                        <div class="particle p-1"></div>
+                        <div class="particle p-2"></div>
+                        <div class="particle p-3"></div>
+                        <div class="particle p-4"></div>
+                    </div>
+                </div>
+                <div class="logo-text">
+                    <h1 class="energy-text">IGNIS</h1>
+                    <p>Multi-purpose Advanced General Neural User System</p>
+                </div>
+            </div>
+            <div class="system-status">
+                <div class="status-indicator online"></div>
+                <span class="glitch-text">SYSTEM ONLINE</span>
+                <button id="logout-btn" class="logout-btn">
+                    <span class="btn-text">DISCONNECT</span>
+                    <div class="btn-particles">
+                        <div class="btn-particle"></div>
+                        <div class="btn-particle"></div>
+                        <div class="btn-particle"></div>
+                    </div>
+                </button>
+            </div>
+        </header>
+
+        <!-- Transforming HUD Frame -->
+        <div class="hud-frame">
+            <div class="corner-bracket tl">
+                <div class="bracket-line h-line"></div>
+                <div class="bracket-line v-line"></div>
+            </div>
+            <div class="corner-bracket tr">
+                <div class="bracket-line h-line"></div>
+                <div class="bracket-line v-line"></div>
+            </div>
+            <div class="corner-bracket bl">
+                <div class="bracket-line h-line"></div>
+                <div class="bracket-line v-line"></div>
+            </div>
+            <div class="corner-bracket br">
+                <div class="bracket-line h-line"></div>
+                <div class="bracket-line v-line"></div>
+            </div>
+        </div>
+
+        <!-- Chat Container -->
+        <div class="chat-container">
+            <div class="chat-messages" id="chat-messages">
+                <div class="message assistant">
+                    <div class="message-avatar">
+                        <div class="avatar-glow">
+                            <span class="avatar-text">I</span>
+                            <div class="avatar-scan"></div>
+                        </div>
+                    </div>
+                    <div class="message-content">
+                        <div class="typing-effect">
+                            <p>Good evening. I am IGNIS, your advanced neural assistant. All systems are operational and ready to execute your commands.</p>
+                        </div>
+                        <div class="message-time">IGNIS INITIALIZED</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="input-area">
+            <div class="input-container">
+                <button id="voice-btn" class="voice-btn" title="Voice Command">
+                    <div class="voice-waves">
+                        <div class="wave"></div>
+                        <div class="wave"></div>
+                        <div class="wave"></div>
+                    </div>
+                    <span class="voice-icon">🎤</span>
+                    <div class="btn-glow-ring"></div>
+                </button>
+                <div class="input-field">
+                    <input type="text" id="message-input" placeholder="Enter command or speak to IGNIS..." />
+                    <div class="input-glow"></div>
+                    <div class="input-scan-line"></div>
+                </div>
+                <button id="send-btn" class="send-btn" title="Execute Command">
+                    <span>⚡</span>
+                    <div class="btn-glow-ring"></div>
+                </button>
+            </div>
+            <div class="voice-status" id="voice-status">
+                <div class="status-bar">
+                    <div class="status-fill"></div>
+                    <div class="status-pulse"></div>
+                </div>
+                <span class="status-text glitch-text">AWAITING COMMAND</span>
+            </div>
+        </div>
+
+        <!-- Processing indicator -->
+        <div class="processing" id="loading" style="display: none;">
+            <div class="hologram">
+                <div class="holo-ring"></div>
+                <div class="holo-ring"></div>
+                <div class="holo-ring"></div>
+                <div class="holo-center">
+                    <div class="processing-orb"></div>
+                </div>
+            </div>
+            <p class="glitch-text">PROCESSING REQUEST...</p>
+            <div class="processing-bars">
+                <div class="proc-bar"></div>
+                <div class="proc-bar"></div>
+                <div class="proc-bar"></div>
+                <div class="proc-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Voice Recognition HUD -->
+    <div class="voice-hud" id="voice-modal" style="display: none;">
+        <div class="hud-overlay">
+            <div class="voice-visualizer">
+                <div class="audio-wave">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+                <div class="voice-ripple">
+                    <div class="ripple r-1"></div>
+                    <div class="ripple r-2"></div>
+                    <div class="ripple r-3"></div>
+                </div>
+            </div>
+            <div class="voice-text">
+                <h2 class="glitch-text">VOICE RECOGNITION ACTIVE</h2>
+                <p id="voice-text">Listening for command...</p>
+            </div>
+            <button id="stop-voice" class="hud-btn">
+                <span>TERMINATE LISTENING</span>
+                <div class="btn-scan"></div>
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
